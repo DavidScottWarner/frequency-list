@@ -1,0 +1,16 @@
+# Saved runs
+Results/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Virtual environments
+.venv/
+venv/
+
+# Excel lock files
+~$*
