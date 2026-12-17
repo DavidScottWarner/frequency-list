@@ -72,13 +72,13 @@ The columns, in order, are:
 
 - `word_or_phrase`: the word or the two-word phrase, in lowercase.
 - `total`: how many times it appears.
-- `proposals`: how many documents it appears in.
+- `documents`: how many documents it appears in.
 - `sources`: how many different sources it appears in. The source comes from the `organization` column of the metadata, which identifies the source of each document (for example, an organization, a participant, or a publication). A blank source is not counted here.
 - `top_source`: the source where it appears most often. If two sources tie, the one that comes first alphabetically is used.
 - `top_source_share`: the percentage of `total` that comes from `top_source`. A value of 75.0 means 75 percent.
 - `in_term_list`: filled in only when a term list was chosen. A word gets the category name when the word itself is a term, or when it starts with a stem. If several stems fit, the longest stem is used. A phrase gets the category name when it matches a term. Capital letters do not matter, and a hyphen is treated like a space. Otherwise the cell is blank.
 - `decision`, `category`, and `note`: left blank for you to fill in.
 
-Documents with a blank source still count toward `total` and `proposals`.
+Documents with a blank source still count toward `total` and `documents`.
 
 The Run settings sheet records the date and time, the corpus folder, the metadata file, the term list file or none, whether English only was ticked, how many documents were included, how many were left out as non-English, and how many words and phrases are listed. It also records the word-length cutoff, the `MIN_SOURCES` value, the list limits, how many files were missing, unreadable, or empty, and which part of each document was counted.

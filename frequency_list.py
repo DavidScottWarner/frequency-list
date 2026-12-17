@@ -55,7 +55,7 @@ TERM_COLUMNS = ("category", "term", "stem")
 RESULT_COLUMNS = (
     "word_or_phrase",
     "total",
-    "proposals",
+    "documents",
     "sources",
     "top_source",
     "top_source_share",
@@ -748,7 +748,7 @@ def build_rows(buckets, limit, exact, stems, is_phrase):
             {
                 "word_or_phrase": name,
                 "total": bucket.total,
-                "proposals": len(bucket.docs),
+                "documents": len(bucket.docs),
                 "sources": len(bucket.org_counts),
                 "top_source": organization,
                 "top_source_share": share,
@@ -817,7 +817,7 @@ def write_workbook(path, word_rows, phrase_rows, settings_rows):
     widths = {
         "word_or_phrase": 42,
         "total": 12,
-        "proposals": 14,
+        "documents": 14,
         "sources": 12,
         "top_source": 32,
         "top_source_share": 16,
