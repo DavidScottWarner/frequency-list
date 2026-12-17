@@ -28,7 +28,7 @@ from tkinter import filedialog, messagebox, ttk
 TOP_WORDS = 500
 TOP_PHRASES = 300
 MIN_WORD_LENGTH = 3
-MIN_DAOS = 3
+MIN_SOURCES = 3
 
 # Metadata columns Concordance uses for this corpus.
 PATH_COLUMN = "file_path"
@@ -56,9 +56,9 @@ RESULT_COLUMNS = (
     "word_or_phrase",
     "total",
     "proposals",
-    "daos",
-    "top_dao",
-    "top_dao_share",
+    "sources",
+    "top_source",
+    "top_source_share",
     "in_term_list",
     "decision",
     "category",
@@ -725,7 +725,7 @@ def category_for_phrase(phrase, exact):
 
 def ranked_items(buckets, limit):
     passing = (
-        item for item in buckets.items() if len(item[1].org_counts) >= MIN_DAOS
+        item for item in buckets.items() if len(item[1].org_counts) >= MIN_SOURCES
     )
     ordered = sorted(
         passing,
@@ -749,9 +749,9 @@ def build_rows(buckets, limit, exact, stems, is_phrase):
                 "word_or_phrase": name,
                 "total": bucket.total,
                 "proposals": len(bucket.docs),
-                "daos": len(bucket.org_counts),
-                "top_dao": organization,
-                "top_dao_share": share,
+                "sources": len(bucket.org_counts),
+                "top_source": organization,
+                "top_source_share": share,
                 "in_term_list": category,
                 "decision": "",
                 "category": "",
@@ -799,7 +799,7 @@ def format_sheet(sheet, widths):
         letter = get_column_letter(index)
         if name in widths:
             sheet.column_dimensions[letter].width = widths[name]
-    share_index = RESULT_COLUMNS.index("top_dao_share") + 1
+    share_index = RESULT_COLUMNS.index("top_source_share") + 1
     for cell in sheet.iter_rows(min_row=2, min_col=share_index, max_col=share_index):
         if isinstance(cell[0].value, float):
             cell[0].number_format = "0.0"
@@ -818,9 +818,9 @@ def write_workbook(path, word_rows, phrase_rows, settings_rows):
         "word_or_phrase": 42,
         "total": 12,
         "proposals": 14,
-        "daos": 12,
-        "top_dao": 32,
-        "top_dao_share": 16,
+        "sources": 12,
+        "top_source": 32,
+        "top_source_share": 16,
         "in_term_list": 32,
         "decision": 16,
         "category": 28,
@@ -930,7 +930,7 @@ def execute(settings, status=None):
             ("Words listed", len(word_rows)),
             ("Phrases listed", len(phrase_rows)),
             ("Minimum word length", MIN_WORD_LENGTH),
-            ("Minimum DAOs", MIN_DAOS),
+            ("Minimum sources", MIN_SOURCES),
             ("Word list limit", TOP_WORDS),
             ("Phrase list limit", TOP_PHRASES),
             ("Documents missing", len(missing)),
